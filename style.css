@@ -1,0 +1,278 @@
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --bg:        #0F172A;
+  --surface:   #1E293B;
+  --border:    #334155;
+  --accent:    #818CF8;
+  --accent-2:  #F59E0B;
+  --text:      #F1F5F9;
+  --muted:     #94A3B8;
+  --success:   #34D399;
+  --warn:      #F87171;
+  --radius:    16px;
+  --radius-sm: 8px;
+  --font:      'Inter', system-ui, sans-serif;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100dvh;
+  padding: 1.5rem 1rem;
+}
+
+/* Star background on larger screens */
+@media (min-width: 640px) {
+  body {
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+header {
+  text-align: center;
+}
+
+.moon-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* ─── Mode tabs ──────────────────────────────────────────── */
+.mode-tabs {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-bottom 150ms ease;
+  text-align: center;
+}
+
+.tab.active {
+  background: var(--bg);
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+.tab:not(.active):hover {
+  color: var(--text);
+}
+
+/* ─── Input card ─────────────────────────────────────────── */
+.input-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+#time-input {
+  width: 100%;
+  height: 56px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  appearance: none;
+  padding: 0 0.5rem;
+}
+
+#time-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#time-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+#now-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+#now-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ─── Results grid ───────────────────────────────────────── */
+.results-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 200ms ease;
+}
+
+.result-card.best,
+.result-card[data-best] {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+  transform: scale(1.02);
+}
+
+.card-emoji {
+  font-size: 1.5rem;
+  flex: 0 0 auto;
+}
+
+.card-time {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  min-width: 90px;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+.copy-btn {
+  flex: 0 0 auto;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Card type colors */
+.card--danger { border-left: 3px solid var(--warn); }
+.card--warn   { border-left: 3px solid #FB923C; }
+.card--ok     { border-left: 3px solid var(--muted); }
+.card--good   { border-left: 3px solid var(--success); }
+.card--best   { border-left: 3px solid var(--accent-2); }
+
+/* best card overrides the left border with full accent border */
+.result-card[data-best] {
+  border-left: 2px solid var(--accent);
+}
+
+/* ─── Tip & share ────────────────────────────────────────── */
+.tip {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.share-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.share-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  padding: 0.4rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.share-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.share-confirm {
+  font-size: 0.8rem;
+  color: var(--success);
+  min-height: 1rem;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sleep Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="moon-icon">🌙</div>
+      <h1>Sleep Calculator</h1>
+      <p class="subtitle">Wake up refreshed. Every time.</p>
+    </header>
+
+    <div class="mode-tabs" role="tablist">
+      <button class="tab active" data-mode="wake" role="tab" aria-selected="true">
+        I want to wake up at…
+      </button>
+      <button class="tab" data-mode="sleep" role="tab" aria-selected="false">
+        I'm going to sleep at…
+      </button>
+    </div>
+
+    <div class="input-card">
+      <input type="time" id="time-input" value="07:00" aria-label="Time">
+      <button id="now-btn" type="button">Use current time</button>
+    </div>
+
+    <div id="results" class="results-grid" role="list" aria-label="Sleep time options"></div>
+
+    <p class="tip">⏰ Set your alarm for the highlighted time.</p>
+
+    <div class="share-row">
+      <button id="share-btn" class="share-btn" type="button" hidden>Share</button>
+      <span id="share-confirm" class="share-confirm"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
